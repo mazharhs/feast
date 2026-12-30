@@ -1,0 +1,8 @@
+/* The steam over hot dishes. The logo is in toss.js. */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* soft steam: call STEAM(canvas), then .on(true/false) */
+const PUFF=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,248,240,.55)');g.addColorStop(.5,'rgba(255,244,232,.16)');g.addColorStop(1,'rgba(255,240,226,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return c;})();
+function STEAM(c,at=.6){const x=c.getContext('2d'),P=[];let on=0,amt=0,last=0;const D=Math.min(devicePixelRatio||1,1.5);
+ return{on(v){on=v?1:0;},draw(n){const w=c.clientWidth,h=c.clientHeight;if(!w)return;if(c.width!==Math.round(w*D)){c.width=Math.round(w*D);}if(c.height!==Math.round(h*D))c.height=Math.round(h*D);const dt=Math.min(.05,(n-last)/1000||.016);last=n;amt+=(on-amt)*Math.min(1,dt*3);x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,w,h);if(amt<.02&&!P.length)return;
+  if(on&&P.length<26&&Math.random()<dt*11)P.push({x:w/2+(Math.random()-.5)*Math.min(w,460)*.36,y:h*at,a:0,s:26+Math.random()*30,v:26+Math.random()*26,p:Math.random()*9,l:2.6+Math.random()*1.6});
+  x.globalCompositeOperation='lighter';for(let i=P.length;i--;){const q=P[i];q.a+=dt;if(q.a>q.l){P.splice(i,1);continue;}const u=q.a/q.l;q.y-=q.v*dt*(1+.5*u);const X=q.x+Math.sin(q.a*1.5+q.p)*(8+30*u),s=q.s*(1+u*2.3);x.globalAlpha=Math.sin(u*Math.PI)*.26;x.save();x.translate(X,q.y);x.rotate(q.p+q.a*.4);x.drawImage(PUFF,-s*.7,-s*1.1,s*1.4,s*2.2);x.restore();}x.globalAlpha=1;x.globalCompositeOperation='source-over';}};}
